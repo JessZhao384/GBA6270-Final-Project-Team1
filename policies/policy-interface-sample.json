@@ -1,0 +1,34 @@
+{
+    "version": "policy-v1",
+    "description": "Sample policy for testing the shared JSON format.",
+    "default_inter_group_action": "deny",
+    "allow_intra_group": true,
+    "rules": [
+        {
+            "id": "R1",
+            "src": "iot",
+            "dst_ip": "10.0.50.10",
+            "protocol": "udp",
+            "dst_port": 5005,
+            "action": "allow",
+            "reason": "Send sensor telemetry to the collector"
+        },
+        {
+            "id": "N1",
+            "src": "guest",
+            "dst": "management",
+            "protocol": "any",
+            "action": "deny",
+            "reason": "Block guest access to management systems"
+        },
+        {
+            "id": "QOS-BULK",
+            "src": "engineering",
+            "dst_ip": "10.0.50.20",
+            "protocol": "tcp",
+            "dst_port": 5201,
+            "action": "allow",
+            "reason": "Supplied QoS rule; do not change"
+        }
+    ]
+}

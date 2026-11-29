@@ -1,0 +1,76 @@
+{
+    "version": "policy-v1",
+    "description": "Default-deny between groups with explicit access rules.",
+    "default_inter_group_action": "deny",
+    "allow_intra_group": true,
+    "rules": [
+        {
+            "id": "R1",
+            "src": "iot",
+            "dst_ip": "10.0.50.10",
+            "protocol": "udp",
+            "dst_port": 5005,
+            "action": "allow",
+            "reason": "Send sensor telemetry to the collector"
+        },
+        {
+            "id": "N1",
+            "src": "guest",
+            "dst": "management",
+            "protocol": "any",
+            "action": "deny",
+            "reason": "Block guest access to management systems"
+        },
+        {
+            "id": "R2",
+            "src": "management",
+            "dst": "services",
+            "protocol": "tcp",
+            "dst_port": 22,
+            "action": "allow",
+            "reason": "Allow administrators to manage internal services"
+        },
+        {
+            "id": "R3",
+            "src": "engineering",
+            "dst_ip": "10.0.50.20",
+            "protocol": "tcp",
+            "dst_port": 80,
+            "action": "allow",
+            "reason": "Allow engineers to access the internal web application"
+        },
+        {
+            "id": "N2",
+            "src": "guest",
+            "dst": "iot",
+            "protocol": "any",
+            "action": "deny",
+            "reason": "Block guest access to IoT devices"
+        },
+        {
+            "id": "N3",
+            "src": "iot",
+            "dst": "management",
+            "protocol": "any",
+            "action": "deny",
+            "reason": "Block IoT access to management systems"
+        },
+        {
+            "id": "N4",
+            "src": "iot",
+            "dst": "engineering",
+            "protocol": "any",
+            "action": "deny",
+            "reason": "Block IoT  access to engineering workstations"
+        },
+        {
+            "id": "QOS-BULK",
+            "src": "engineering",
+            "dst_ip": "10.0.50.20",
+            "protocol": "tcp",
+            "dst_port": 5201,
+            "action": "allow",
+            "reason": "Supplied QoS rule; do not change"
+        }
+    ]
+}

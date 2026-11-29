@@ -1,0 +1,24 @@
+GBA 6270 starter kit setup check   2026-11-29 21:49   Ubuntu 24.04.5 LTS, aarch64
+PASS  command mn
+PASS  command mnexec
+PASS  command ovs-vsctl
+PASS  command ovs-ofctl
+PASS  command iperf3
+PASS  command nc
+PASS  command tcpdump
+PASS  command curl
+PASS  command git
+PASS  Python module mininet
+PASS  Python module requests
+PASS  Python module jsonschema
+PASS  Ryu controller 4.34 (/opt/ryu-venv)
+PASS  Open vSwitch service running (3.3.9)
+PASS  Open vSwitch kernel module
+PASS  hostcmd helper
+PASS  kit files present
+PASS  v0_allow_all.json passes the validator
+WARN  Git user name not set
+      -> git config --global user.name "Your Name"
+INFO  controller not running now (start it with ./start_controller.sh when you work)
+
+RESULT: all checks PASS
