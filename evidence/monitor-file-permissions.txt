@@ -1,0 +1,6 @@
+drwx------ 2 jess jess 4096 Nov 30 21:52 /tmp/tmp.dzR8PQphox/captures
+-rw------- 1 jess jess   27 Nov 30 21:52 /tmp/tmp.dzR8PQphox/captures/sample.txt
+Simulated telemetry record
+Owner exit code: 0
+cat: /tmp/tmp.dzR8PQphox/captures/sample.txt: Permission denied
+Non-owner exit code: 1
