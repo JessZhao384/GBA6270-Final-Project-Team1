@@ -136,7 +136,22 @@ def check_guest_to_management(policy, config):
 def check_conflicts(policy):
     """OPTIONAL extra check you may add and describe as a security control, for example:
     two rules that match the same traffic but have different actions."""
-    return []
+    errors = []
+    seen = {}
+    fields = ("src", "src_ip", "dst", "dst_ip", "protocol", "dst_port")
+
+    for rule in policy["rules"]:
+        match = tuple(rule.get(field) for field in fields)
+        if match not in seen:
+            seen[match] = rule
+            continue
+
+        previous = seen[match]
+        if previous["action"] != rule["action"]:
+            errors.append(f"rules {previous['id']} and {rule['id']}:"
+         		  "same match conditions with conflicting actions"
+	    )
+    return errors
 
 
 # ---------------------------------------------------------------- driver (supplied)
