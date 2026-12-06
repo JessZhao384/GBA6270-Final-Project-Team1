@@ -94,8 +94,8 @@ TESTS = [
     ("N1-", "guest cannot access management", False, lambda: ping("guest1", "10.0.30.31")),
     ("N1+", "management can access itself", True, lambda: ping("mgmt1", "10.0.30.31")),
 
-    ("N2-", "guest cannot access iot sensors", False, lambda: ping("guest1", "10.0.2.22")),
-    ("N2+", "iot2 can access itself", True, lambda: ping("iot2", "10.0.2.22")),
+    ("N2-", "guest cannot access iot sensors", False, lambda: ping("guest1", "10.0.20.22")),
+    ("N2+", "iot2 can access itself", True, lambda: ping("iot2", "10.0.20.22")),
 
     ("N3-", "iot1 cannot access management", False, lambda: ping("iot1", "10.0.30.31")),
     ("N3+", "management can access itself", True, lambda: ping("mgmt1", "10.0.30.31")),
