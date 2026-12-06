@@ -109,8 +109,8 @@ TESTS = [
 # Tests that apply only to one policy version, for example a rule added in policy-v2:
 VERSION_TESTS = {
     # "policy-v2": [("V2+", "eng1 reaches app1 SSH (new in v2)", True, lambda: tcp("eng1", "10.0.50.20", 22))],
-    "policy-v2": [("R4+", "management can load app1 web page (TCP 80)", True, http("mgmt1", "10.50.0.20")),
-                  ("R4-", "guest1 cannot load app1 web page", False, http("guest1", "10.50.0.50"))]
+    "policy-v2": [("R4+", "management can load app1 web page (TCP 80)", True, lambda: http("mgmt1", "10.0.50.20")),
+                  ("R4-", "guest1 cannot load app1 web page", False, lambda: http("guest1", "10.0.50.20"))]
     
 }
 
