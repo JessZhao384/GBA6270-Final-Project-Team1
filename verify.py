@@ -79,14 +79,39 @@ def flow_tables():
 # Helpers: tcp(src, ip, port)  http(src, ip)  ping(src, ip)  udp(src, ip, port)
 TESTS = [
     # Example (works with the example policy R3):
-    ("R3+", "eng1 loads the app1 web page (TCP 80)",   True,  lambda: http("eng1", "10.0.50.20")),
-    ("R3-", "guest1 cannot load the app1 web page",    False, lambda: http("guest1", "10.0.50.20")),
+    # ("R3+", "eng1 loads the app1 web page (TCP 80)",   True,  lambda: http("eng1", "10.0.50.20")),
+    # ("R3-", "guest1 cannot load the app1 web page",    False, lambda: http("guest1", "10.0.50.20")),
     # TODO: add your own tests here.
+    ("R1+", "iot1 sends data to collector (UDP 5005)", True, lambda: udp("iot1", "10.0.50.10", 5005)),
+    ("R1-", "guest1 cannot access collector", False, lambda: udp("guest1", "10.0.50.10", 5005)),
+
+    ("R2+", "management can reach services (TCP 22)", True, lambda: tcp("mgmt1", "10.0.50.20", 22)),
+    ("R2-", "guest cannot access services", False, lambda: tcp("guest1", "10.0.50.20", 22)),
+
+    ("R3+", "eng1 loads the app1 web page (TCP 80)", True,  lambda: http("eng1", "10.0.50.20")),
+    ("R3-", "iot1 cannot load the app1 web page", False, lambda: http("iot1", "10.0.50.20")),
+
+    ("N1-", "guest cannot access management", False, lambda: ping("guest1", "10.0.30.31")),
+    ("N1+", "management can access itself", True, lambda: ping("mgmt1", "10.0.30.31")),
+
+    ("N2-", "guest cannot access iot sensors", False, lambda: ping("guest1", "10.0.2.22")),
+    ("N2+", "iot2 can access itself", True, lambda: ping("iot2", "10.0.2.22")),
+
+    ("N3-" "iot1 cannot access management", False, lambda: ping("iot1", "10.0.30.31")),
+    ("N3+", "management can access itself", True, lambda: ping("mgmt1", "10.0.30.31")),
+
+    ("N4-", "iot sensor cannot access engineering", False, lambda: ping("iot2", "10.0.10.11")),
+    ("N4+", "engineering can access itself", True, lambda: ping("eng1", "10.0.10.11"))
+
+    
 ]
 
 # Tests that apply only to one policy version, for example a rule added in policy-v2:
 VERSION_TESTS = {
     # "policy-v2": [("V2+", "eng1 reaches app1 SSH (new in v2)", True, lambda: tcp("eng1", "10.0.50.20", 22))],
+    "policy-v2": [("R4+", "management can load app1 web page (TCP 80)", True, http("mgmt1", "10.50.0.20"),
+                  ("R4-", "guest1 cannot load app1 web page", False, http("guest1", "10.50.0.50")]
+    
 }
 
 # Connectivity check for policy-v0 (allow-all). Complete; you can keep it as it is.
