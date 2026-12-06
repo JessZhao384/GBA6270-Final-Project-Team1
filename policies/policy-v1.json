@@ -10,6 +10,7 @@
             "dst_ip": "10.0.50.10",
             "protocol": "udp",
             "dst_port": 5005,
+            "queue":1,
             "action": "allow",
             "reason": "Send sensor telemetry to the collector"
         },
