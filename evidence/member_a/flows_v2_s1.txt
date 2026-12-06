@@ -1,0 +1,23 @@
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x2, duration=94.260s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.10.0/24,nw_dst=10.0.10.0/24 actions=NORMAL
+ cookie=0x2, duration=94.259s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.20.0/24,nw_dst=10.0.20.0/24 actions=NORMAL
+ cookie=0x2, duration=94.258s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.30.0/24,nw_dst=10.0.30.0/24 actions=NORMAL
+ cookie=0x2, duration=94.257s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.40.0/24,nw_dst=10.0.40.0/24 actions=NORMAL
+ cookie=0x2, duration=94.254s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.50.0/24,nw_dst=10.0.50.0/24 actions=NORMAL
+ cookie=0x2, duration=94.251s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.40.0/24,nw_dst=10.0.30.0/24 actions=drop
+ cookie=0x2, duration=94.244s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.40.0/24,nw_dst=10.0.20.0/24 actions=drop
+ cookie=0x2, duration=94.243s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.20.0/24,nw_dst=10.0.30.0/24 actions=drop
+ cookie=0x2, duration=94.242s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.20.0/24,nw_dst=10.0.10.0/24 actions=drop
+ cookie=0x2, duration=94.254s, table=0, n_packets=0, n_bytes=0, priority=300,udp,nw_src=10.0.20.0/24,nw_dst=10.0.50.10,tp_dst=5005 actions=NORMAL
+ cookie=0x2, duration=94.247s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.10.0/24,nw_dst=10.0.50.20,tp_dst=80 actions=NORMAL
+ cookie=0x2, duration=94.240s, table=0, n_packets=7, n_bytes=543, priority=300,tcp,nw_src=10.0.30.0/24,nw_dst=10.0.50.20,tp_dst=80 actions=NORMAL
+ cookie=0x2, duration=94.237s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.10.0/24,nw_dst=10.0.50.20,tp_dst=5201 actions=NORMAL
+ cookie=0x2, duration=94.252s, table=0, n_packets=0, n_bytes=0, priority=300,udp,nw_src=10.0.50.10,nw_dst=10.0.20.0/24,tp_src=5005 actions=NORMAL
+ cookie=0x2, duration=94.246s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.10.0/24,tp_src=80 actions=NORMAL
+ cookie=0x2, duration=94.239s, table=0, n_packets=6, n_bytes=637, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.30.0/24,tp_src=80 actions=NORMAL
+ cookie=0x2, duration=94.236s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.10.0/24,tp_src=5201 actions=NORMAL
+ cookie=0x2, duration=94.250s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.30.0/24,nw_dst=10.0.50.0/24,tp_dst=22 actions=NORMAL
+ cookie=0x2, duration=94.248s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.50.0/24,nw_dst=10.0.30.0/24,tp_src=22 actions=NORMAL
+ cookie=0x2, duration=94.264s, table=0, n_packets=4, n_bytes=168, priority=10,arp actions=NORMAL
+ cookie=0x2, duration=94.263s, table=0, n_packets=0, n_bytes=0, priority=100,ip actions=drop
+ cookie=0x2, duration=94.266s, table=0, n_packets=0, n_bytes=0, priority=0 actions=drop

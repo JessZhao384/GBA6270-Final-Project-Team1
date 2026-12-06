@@ -1,0 +1,23 @@
+GBA 6270 starter kit setup check   2026-12-05 18:54   Ubuntu 24.04.4 LTS, x86_64
+PASS  command mn
+PASS  command mnexec
+PASS  command ovs-vsctl
+PASS  command ovs-ofctl
+PASS  command iperf3
+PASS  command nc
+PASS  command tcpdump
+PASS  command curl
+PASS  command git
+PASS  Python module mininet
+PASS  Python module requests
+PASS  Python module jsonschema
+PASS  Ryu controller 4.34 (/opt/ryu-venv)
+PASS  Open vSwitch service running (3.3.9)
+PASS  Open vSwitch kernel module
+PASS  hostcmd helper
+PASS  kit files present
+PASS  v0_allow_all.json passes the validator
+PASS  Git user name set
+PASS  controller REST API bound to 127.0.0.1 only
+
+RESULT: all checks PASS

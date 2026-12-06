@@ -1,0 +1,30 @@
+VALID: policies/v0_allow_all.json (policy-v0, 1 rules)
+Exit code: 0
+VALID: policies/policy-v1.json (policy-v1, 8 rules)
+Exit code: 0
+VALID: policies/policy-v2.json (policy-v2, 9 rules)
+Exit code: 0
+INVALID: tests/bad/duplicate-id.json (1 problem)
+  - rule R3: duplicate rule ID
+Exit code: 1
+INVALID: tests/bad/guest-to-management.json (1 problem)
+  - rule N1: Guest must not reach Management
+Exit code: 1
+INVALID: tests/bad/invalid-guest-dst-ip.json (1 problem)
+  - rule N1: invalid IPv4 address '10.0.50.999' in dst_ip
+Exit code: 1
+INVALID: tests/bad/invalid-ip.json (1 problem)
+  - rule R1: invalid IPv4 address '10.0.50.999' in dst_ip
+Exit code: 1
+INVALID: tests/bad/invalid-port.json (1 problem)
+  - rule R1: dst_port must be between 1 and 65535
+Exit code: 1
+INVALID: tests/bad/modified-qos-bulk.json (1 problem)
+  - rule QOS-BULK: required rule is missing or modified
+Exit code: 1
+INVALID: tests/bad/unknown-group.json (1 problem)
+  - rule R1: unknown group 'robots' in src
+Exit code: 1
+INVALID: tests/bad/unknown-host.json (1 problem)
+  - rule R1: unknown lab host '10.0.50.99' in dst_ip
+Exit code: 1

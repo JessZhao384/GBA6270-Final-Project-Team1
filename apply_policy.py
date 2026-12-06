@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_policy.py (SKELETON: complete translate_rule): turn a JSON policy into OpenFlow rules on s1 and s2.
+"""apply_policy.py: turn a JSON policy into OpenFlow rules on s1 and s2.
 
 Normal mode (through the Ryu controller's northbound REST API):
     python3 apply_policy.py policies/policy.json             QoS intervention off
@@ -152,7 +152,7 @@ def qos_actions(state):
     return [{"type": "SET_QUEUE", "queue_id": 1}, {"type": "OUTPUT", "port": state["s1_uplink_no"]}]
 
 
-# ---------------------------------------------------------------- team work: rule translation (TODO)
+# ---------------------------------------------------------------- team work: rule translation
 def translate_rule(rule, config):
     """Return a list of flows for one JSON rule.
 
@@ -174,8 +174,32 @@ def translate_rule(rule, config):
          the server's replies are dropped by the default deny.
     The QoS priority queue is added later by build_all(); you do not handle "queue" here.
     """
-    flows = []
-    # TODO
+    allow = rule["action"] == "allow"
+    proto = rule["protocol"]
+    port = rule.get("dst_port")
+
+    match = {"eth_type": 0x0800,
+             "ipv4_src": address(rule, "src", config),
+             "ipv4_dst": address(rule, "dst", config)}
+    if proto != "any":
+        match["ip_proto"] = IP_PROTO[proto]
+    if proto in ("tcp", "udp"):
+        match[proto + "_dst"] = port
+
+    flows = [{"priority": 300 if allow else 350,
+              "match": match,
+              "actions": list(NORMAL) if allow else list(DROP)}]
+
+    if allow:
+        reverse = {"eth_type": 0x0800,
+                   "ipv4_src": match["ipv4_dst"],
+                   "ipv4_dst": match["ipv4_src"]}
+        if proto != "any":
+            reverse["ip_proto"] = IP_PROTO[proto]
+        if proto in ("tcp", "udp"):
+            reverse[proto + "_src"] = port
+        flows.append({"priority": 300, "match": reverse, "actions": list(NORMAL),
+                      "rule_id": rule["id"] + "-reply"})
     return flows
 
 

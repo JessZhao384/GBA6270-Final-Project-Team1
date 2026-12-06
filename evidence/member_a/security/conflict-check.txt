@@ -1,0 +1,7 @@
+VALID: policies/policy-v1.json (policy-v1, 8 rules)
+Exit code: 0
+VALID: policies/policy-v2.json (policy-v2, 9 rules)
+Exit code: 0
+INVALID: tests/bad/conflicting-rule.json (1 problem)
+  - rules R3 and R3-DENY:same match conditions with conflicting actions
+Exit code: 1

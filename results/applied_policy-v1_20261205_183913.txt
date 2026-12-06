@@ -1,0 +1,844 @@
+Applied logs/rollback_policy-v1.json (policy-v1), QoS off, mode controller, 0.05 s
+
+=== s1 flow table
+{
+ "1": [
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 49000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.10.0/255.255.255.0",
+    "nw_dst": "10.0.10.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 48000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.20.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 47000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.30.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 46000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.40.0/255.255.255.0",
+    "nw_dst": "10.0.40.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 44000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.0/255.255.255.0",
+    "nw_dst": "10.0.50.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 40000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.40.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 34000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.40.0/255.255.255.0",
+    "nw_dst": "10.0.20.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 33000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 32000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.10.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 43000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.50.10",
+    "nw_proto": 17,
+    "tp_dst": 5005
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 37000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.10.0/255.255.255.0",
+    "nw_dst": "10.0.50.20",
+    "nw_proto": 6,
+    "tp_dst": 80
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 30000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.10.0/255.255.255.0",
+    "nw_dst": "10.0.50.20",
+    "nw_proto": 6,
+    "tp_dst": 5201
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 42000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.10",
+    "nw_dst": "10.0.20.0/255.255.255.0",
+    "nw_proto": 17,
+    "tp_src": 5005
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 35000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.20",
+    "nw_dst": "10.0.10.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_src": 80
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 29000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.20",
+    "nw_dst": "10.0.10.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_src": 5201
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 39000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.30.0/255.255.255.0",
+    "nw_dst": "10.0.50.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_dst": 22
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 38000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_src": 22
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 10,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 53000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2054
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 100,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 51000000,
+   "packet_count": 0,
+   "length": 64,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 0,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 54000000,
+   "packet_count": 0,
+   "length": 56,
+   "flags": 0,
+   "actions": [],
+   "match": {},
+   "table_id": 0
+  }
+ ]
+}
+=== s2 flow table
+{
+ "2": [
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 31000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.10.0/255.255.255.0",
+    "nw_dst": "10.0.10.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 29000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.20.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 28000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.30.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 27000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.40.0/255.255.255.0",
+    "nw_dst": "10.0.40.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 200,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 26000000,
+   "packet_count": 0,
+   "length": 112,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.0/255.255.255.0",
+    "nw_dst": "10.0.50.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 22000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.40.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 15000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.40.0/255.255.255.0",
+    "nw_dst": "10.0.20.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 14000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 350,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 12000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.10.0/255.255.255.0"
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 24000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.20.0/255.255.255.0",
+    "nw_dst": "10.0.50.10",
+    "nw_proto": 17,
+    "tp_dst": 5005
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 18000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.10.0/255.255.255.0",
+    "nw_dst": "10.0.50.20",
+    "nw_proto": 6,
+    "tp_dst": 80
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 11000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.10.0/255.255.255.0",
+    "nw_dst": "10.0.50.20",
+    "nw_proto": 6,
+    "tp_dst": 5201
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 23000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.10",
+    "nw_dst": "10.0.20.0/255.255.255.0",
+    "nw_proto": 17,
+    "tp_src": 5005
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 16000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.20",
+    "nw_dst": "10.0.10.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_src": 80
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 10000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.20",
+    "nw_dst": "10.0.10.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_src": 5201
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 20000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.30.0/255.255.255.0",
+    "nw_dst": "10.0.50.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_dst": 22
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 300,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 19000000,
+   "packet_count": 0,
+   "length": 120,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2048,
+    "nw_src": "10.0.50.0/255.255.255.0",
+    "nw_dst": "10.0.30.0/255.255.255.0",
+    "nw_proto": 6,
+    "tp_src": 22
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 10,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 33000000,
+   "packet_count": 0,
+   "length": 88,
+   "flags": 0,
+   "actions": [
+    "OUTPUT:NORMAL"
+   ],
+   "match": {
+    "dl_type": 2054
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 100,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 32000000,
+   "packet_count": 0,
+   "length": 64,
+   "flags": 0,
+   "actions": [],
+   "match": {
+    "dl_type": 2048
+   },
+   "table_id": 0
+  },
+  {
+   "priority": 0,
+   "cookie": 1,
+   "idle_timeout": 0,
+   "hard_timeout": 0,
+   "byte_count": 0,
+   "duration_sec": 0,
+   "duration_nsec": 34000000,
+   "packet_count": 0,
+   "length": 56,
+   "flags": 0,
+   "actions": [],
+   "match": {},
+   "table_id": 0
+  }
+ ]
+}
