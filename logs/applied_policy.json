@@ -1,9 +1,9 @@
 {
   "version": "policy-v2",
-  "file": "policies/policy-v2.json",
-  "qos": "on",
+  "file": "logs/rollback_v2.json",
+  "qos": "off",
   "mode": "controller",
-  "applied_at": "2026-12-06 18:06:08",
+  "applied_at": "2026-12-06 18:30:00",
   "flows": {
     "s1": 22,
     "s2": 22
