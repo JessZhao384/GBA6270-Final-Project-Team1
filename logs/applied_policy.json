@@ -1,11 +1,11 @@
 {
-  "version": "policy-v0",
-  "file": "policies/v0_allow_all.json",
-  "qos": "off",
+  "version": "policy-v1",
+  "file": "policies/policy-v1.json",
+  "qos": "on",
   "mode": "controller",
-  "applied_at": "2026-11-27 18:36:11",
+  "applied_at": "2026-12-06 18:00:08",
   "flows": {
-    "s1": 8,
-    "s2": 8
+    "s1": 20,
+    "s2": 20
   }
 }

@@ -1,0 +1,11 @@
+{
+  "mode": "controller",
+  "datapath": "kernel",
+  "s1_uplink": "s1-eth7",
+  "s1_uplink_no": 7,
+  "s2_uplink": "s2-eth4",
+  "s2_uplink_no": 4,
+  "mon1_port": "s2-eth3",
+  "mon1_port_no": 3,
+  "started": "2026-12-06 17:59:33"
+}
