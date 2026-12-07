@@ -1,0 +1,71 @@
+verify.py  policy policy-v2 (policies/policy-v2.json), QoS on, applied 2026-12-06 18:06:08, tested 2026-12-06 18:06:31
+
+PASS R1+    iot1 sends data to collector (UDP 5005)              expected success got success | 0 packets dropped by kernel
+PASS R1-    guest1 cannot access collector                       expected blocked got blocked | 0 packets dropped by kernel
+PASS R2+    management can reach services (TCP 22)               expected success got success | Connection to 10.0.50.20 22 port [tcp/ssh] succeeded!
+PASS R2-    guest cannot access services                         expected blocked got blocked | 
+PASS R3+    eng1 loads the app1 web page (TCP 80)                expected success got success | 200
+PASS R3-    iot1 cannot load the app1 web page                   expected blocked got blocked | 000
+PASS N1-    guest cannot access management                       expected blocked got blocked | PING 10.0.30.31 (10.0.30.31) 56(84) bytes of data.  --- 10.0.30.31 pin
+PASS N1+    management can access itself                         expected success got success | PING 10.0.30.31 (10.0.30.31) 56(84) bytes of data. 64 bytes from 10.0.
+PASS N2-    guest cannot access iot sensors                      expected blocked got blocked | PING 10.0.20.22 (10.0.20.22) 56(84) bytes of data.  --- 10.0.20.22 pin
+PASS N2+    iot2 can access itself                               expected success got success | PING 10.0.20.22 (10.0.20.22) 56(84) bytes of data. 64 bytes from 10.0.
+PASS N3-    iot1 cannot access management                        expected blocked got blocked | PING 10.0.30.31 (10.0.30.31) 56(84) bytes of data.  --- 10.0.30.31 pin
+PASS N3+    management can access itself                         expected success got success | PING 10.0.30.31 (10.0.30.31) 56(84) bytes of data. 64 bytes from 10.0.
+PASS N4-    iot sensor cannot access engineering                 expected blocked got blocked | PING 10.0.10.11 (10.0.10.11) 56(84) bytes of data.  --- 10.0.10.11 pin
+PASS N4+    engineering can access itself                        expected success got success | PING 10.0.10.11 (10.0.10.11) 56(84) bytes of data. 64 bytes from 10.0.
+PASS R4+    management can load app1 web page (TCP 80)           expected success got success | 200
+PASS R4-    guest1 cannot load app1 web page                     expected blocked got blocked | 000
+
+16 of 16 tests passed
+
+=== s1 flow table
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x2, duration=57.687s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.10.0/24,nw_dst=10.0.10.0/24 actions=NORMAL
+ cookie=0x2, duration=57.678s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.20.0/24,nw_dst=10.0.20.0/24 actions=NORMAL
+ cookie=0x2, duration=57.674s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.30.0/24,nw_dst=10.0.30.0/24 actions=NORMAL
+ cookie=0x2, duration=57.669s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.40.0/24,nw_dst=10.0.40.0/24 actions=NORMAL
+ cookie=0x2, duration=57.666s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.50.0/24,nw_dst=10.0.50.0/24 actions=NORMAL
+ cookie=0x2, duration=57.656s, table=0, n_packets=2, n_bytes=196, priority=350,ip,nw_src=10.0.40.0/24,nw_dst=10.0.30.0/24 actions=drop
+ cookie=0x2, duration=57.621s, table=0, n_packets=2, n_bytes=196, priority=350,ip,nw_src=10.0.40.0/24,nw_dst=10.0.20.0/24 actions=drop
+ cookie=0x2, duration=57.614s, table=0, n_packets=2, n_bytes=196, priority=350,ip,nw_src=10.0.20.0/24,nw_dst=10.0.30.0/24 actions=drop
+ cookie=0x2, duration=57.610s, table=0, n_packets=2, n_bytes=196, priority=350,ip,nw_src=10.0.20.0/24,nw_dst=10.0.10.0/24 actions=drop
+ cookie=0x2, duration=57.663s, table=0, n_packets=3, n_bytes=165, priority=300,udp,nw_src=10.0.20.0/24,nw_dst=10.0.50.10,tp_dst=5005 actions=set_queue:1,output:7
+ cookie=0x2, duration=57.635s, table=0, n_packets=7, n_bytes=543, priority=300,tcp,nw_src=10.0.10.0/24,nw_dst=10.0.50.20,tp_dst=80 actions=NORMAL
+ cookie=0x2, duration=57.606s, table=0, n_packets=6, n_bytes=477, priority=300,tcp,nw_src=10.0.30.0/24,nw_dst=10.0.50.20,tp_dst=80 actions=NORMAL
+ cookie=0x2, duration=57.600s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.10.0/24,nw_dst=10.0.50.20,tp_dst=5201 actions=NORMAL
+ cookie=0x2, duration=57.659s, table=0, n_packets=0, n_bytes=0, priority=300,udp,nw_src=10.0.50.10,nw_dst=10.0.20.0/24,tp_src=5005 actions=NORMAL
+ cookie=0x2, duration=57.625s, table=0, n_packets=5, n_bytes=571, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.10.0/24,tp_src=80 actions=NORMAL
+ cookie=0x2, duration=57.603s, table=0, n_packets=6, n_bytes=637, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.30.0/24,tp_src=80 actions=NORMAL
+ cookie=0x2, duration=57.598s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.10.0/24,tp_src=5201 actions=NORMAL
+ cookie=0x2, duration=57.641s, table=0, n_packets=4, n_bytes=260, priority=300,tcp,nw_src=10.0.30.0/24,nw_dst=10.0.50.0/24,tp_dst=22 actions=NORMAL
+ cookie=0x2, duration=57.638s, table=0, n_packets=3, n_bytes=236, priority=300,tcp,nw_src=10.0.50.0/24,nw_dst=10.0.30.0/24,tp_src=22 actions=NORMAL
+ cookie=0x2, duration=57.695s, table=0, n_packets=24, n_bytes=1008, priority=10,arp actions=NORMAL
+ cookie=0x2, duration=57.693s, table=0, n_packets=10, n_bytes=683, priority=100,ip actions=drop
+ cookie=0x2, duration=57.740s, table=0, n_packets=0, n_bytes=0, priority=0 actions=drop
+
+=== s2 flow table
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x2, duration=57.567s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.10.0/24,nw_dst=10.0.10.0/24 actions=NORMAL
+ cookie=0x2, duration=57.529s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.20.0/24,nw_dst=10.0.20.0/24 actions=NORMAL
+ cookie=0x2, duration=57.520s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.30.0/24,nw_dst=10.0.30.0/24 actions=NORMAL
+ cookie=0x2, duration=57.503s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.40.0/24,nw_dst=10.0.40.0/24 actions=NORMAL
+ cookie=0x2, duration=57.500s, table=0, n_packets=0, n_bytes=0, priority=200,ip,nw_src=10.0.50.0/24,nw_dst=10.0.50.0/24 actions=NORMAL
+ cookie=0x2, duration=57.483s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.40.0/24,nw_dst=10.0.30.0/24 actions=drop
+ cookie=0x2, duration=57.405s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.40.0/24,nw_dst=10.0.20.0/24 actions=drop
+ cookie=0x2, duration=57.389s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.20.0/24,nw_dst=10.0.30.0/24 actions=drop
+ cookie=0x2, duration=57.382s, table=0, n_packets=0, n_bytes=0, priority=350,ip,nw_src=10.0.20.0/24,nw_dst=10.0.10.0/24 actions=drop
+ cookie=0x2, duration=57.494s, table=0, n_packets=3, n_bytes=165, priority=300,udp,nw_src=10.0.20.0/24,nw_dst=10.0.50.10,tp_dst=5005 actions=NORMAL
+ cookie=0x2, duration=57.431s, table=0, n_packets=7, n_bytes=543, priority=300,tcp,nw_src=10.0.10.0/24,nw_dst=10.0.50.20,tp_dst=80 actions=NORMAL
+ cookie=0x2, duration=57.373s, table=0, n_packets=6, n_bytes=477, priority=300,tcp,nw_src=10.0.30.0/24,nw_dst=10.0.50.20,tp_dst=80 actions=NORMAL
+ cookie=0x2, duration=57.333s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.10.0/24,nw_dst=10.0.50.20,tp_dst=5201 actions=NORMAL
+ cookie=0x2, duration=57.490s, table=0, n_packets=0, n_bytes=0, priority=300,udp,nw_src=10.0.50.10,nw_dst=10.0.20.0/24,tp_src=5005 actions=NORMAL
+ cookie=0x2, duration=57.425s, table=0, n_packets=5, n_bytes=571, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.10.0/24,tp_src=80 actions=NORMAL
+ cookie=0x2, duration=57.335s, table=0, n_packets=6, n_bytes=637, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.30.0/24,tp_src=80 actions=NORMAL
+ cookie=0x2, duration=57.306s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,nw_src=10.0.50.20,nw_dst=10.0.10.0/24,tp_src=5201 actions=NORMAL
+ cookie=0x2, duration=57.473s, table=0, n_packets=4, n_bytes=260, priority=300,tcp,nw_src=10.0.30.0/24,nw_dst=10.0.50.0/24,tp_dst=22 actions=NORMAL
+ cookie=0x2, duration=57.471s, table=0, n_packets=3, n_bytes=236, priority=300,tcp,nw_src=10.0.50.0/24,nw_dst=10.0.30.0/24,tp_src=22 actions=NORMAL
+ cookie=0x2, duration=57.617s, table=0, n_packets=16, n_bytes=672, priority=10,arp actions=NORMAL
+ cookie=0x2, duration=57.599s, table=0, n_packets=0, n_bytes=0, priority=100,ip actions=drop
+ cookie=0x2, duration=57.620s, table=0, n_packets=0, n_bytes=0, priority=0 actions=drop
+

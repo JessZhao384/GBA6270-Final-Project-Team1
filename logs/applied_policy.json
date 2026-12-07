@@ -1,11 +1,11 @@
 {
-  "version": "policy-v1",
-  "file": "policies/policy-v1.json",
+  "version": "policy-v2",
+  "file": "policies/policy-v2.json",
   "qos": "on",
   "mode": "controller",
-  "applied_at": "2026-12-06 18:00:08",
+  "applied_at": "2026-12-06 18:06:08",
   "flows": {
-    "s1": 20,
-    "s2": 20
+    "s1": 22,
+    "s2": 22
   }
 }
