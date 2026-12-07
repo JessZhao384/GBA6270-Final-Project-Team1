@@ -1,0 +1,26 @@
+run                                label    policy     loss%  mean_ms   p95_ms   jitter   in_tgt%  bulk_Mb
+qos_policy_20261206_144411         policy   policy-v1    0.0     0.83     1.55     0.47     100.0     8.86
+qos_policy_20261206_144619         policy   policy-v1    0.0     0.71     1.26     0.38     100.0     8.77
+qos_policy_20261206_144806         policy   policy-v1    0.0     0.69      1.2     0.35     100.0     8.91
+qos_baseline_20261206_145231       baseline policy-v1    0.0   151.12   177.64    21.86       0.0     8.89
+qos_baseline_20261206_145457       baseline policy-v1    0.0   152.22   189.16    23.77       0.0     8.81
+qos_baseline_20261206_145644       baseline policy-v1    0.0    148.9   178.61    21.81       0.0     8.98
+qos_baseline_20261206_150204       baseline policy-v2    0.0    150.7   179.16    21.61       0.0     8.77
+qos_baseline_20261206_150331       baseline policy-v2    0.0   154.29    193.3    23.14       0.0     8.57
+qos_baseline_20261206_150455       baseline policy-v2    0.0   152.48   184.09    22.45       0.0     8.68
+qos_policy_20261206_150643         policy   policy-v2    0.0     0.47     0.91      0.3     100.0     8.71
+qos_policy_20261206_150845         policy   policy-v2    0.0     0.63     1.24     0.46     100.0      8.6
+qos_policy_20261206_151034         policy   policy-v2    0.0     0.55     1.15     0.35     100.0     8.82
+
+baseline: 6 run(s)
+   mean_ms            average   151.62   range 148.90 to 154.29
+   p95_ms             average   183.66   range 177.64 to 193.30
+   loss_pct           average     0.00   range 0.00 to 0.00
+   within_target_pct  average     0.00   range 0.00 to 0.00
+   bulk_mbps          average     8.78   range 8.57 to 8.98
+policy: 6 run(s)
+   mean_ms            average     0.65   range 0.47 to 0.83
+   p95_ms             average     1.22   range 0.91 to 1.55
+   loss_pct           average     0.00   range 0.00 to 0.00
+   within_target_pct  average   100.00   range 100.00 to 100.00
+   bulk_mbps          average     8.78   range 8.60 to 8.91
